@@ -1,0 +1,31 @@
+name: LR02
+on:
+  push:
+    paths: ['LR02/**', '.github/workflows/lr02.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run-lr02:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: LR02
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Сборка решения LR02
+        run: dotnet build LR02.slnx -c Release
+      - name: 1. Интерфейсы и полиморфизм
+        run: |
+          dotnet run --project Interfaces -c Release --no-build
+          grep -Fxq 'Обработка завершена' Interfaces/work.log || grep -Fxq 'Обработка завершена' work.log
+      - name: 2. Репозиторий и SQLite
+        run: dotnet run --project RepositoryDemo -c Release --no-build
+      - name: 3. HTTP и JSON
+        run: dotnet run --project UserApi -c Release --no-build -- --demo

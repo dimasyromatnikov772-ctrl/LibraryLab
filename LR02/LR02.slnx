@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Interfaces/Interfaces.csproj" />
+  <Project Path="Library.Data/Library.Data.csproj" />
+  <Project Path="RepositoryDemo/RepositoryDemo.csproj" />
+  <Project Path="UserApi/UserApi.csproj" />
+</Solution>
