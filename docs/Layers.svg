@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="612" viewBox="0 0 1040 612"><rect width="100%" height="100%" fill="white"/>
+<path d="M12,47 V5 H276 L300,47 H1026 V165 H12 Z" stroke="#214565" stroke-width="3" stroke-linejoin="round" fill="#ffffff" stroke-dasharray="none"/>
+<path d="M12,47 V5 H276 L300,47 Z" stroke="#214565" stroke-width="2" stroke-linejoin="round" fill="#214565" stroke-dasharray="none"/>
+<text x="34" y="36" font-family="Liberation Sans, Arial, sans-serif" font-size="28" fill="white" font-weight="700" text-anchor="start">Library.UI</text>
+<text x="35" y="99" font-family="Liberation Sans, Arial, sans-serif" font-size="30" fill="#214565" font-weight="700" text-anchor="start">Интерфейс</text>
+<text x="35" y="139" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#162f49" font-weight="400" text-anchor="start">Program.cs</text>
+<path d="M425,67 V146" stroke="#b6c8d4" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="455" y="116" font-family="Liberation Sans, Arial, sans-serif" font-size="31" fill="#162f49" font-weight="400" text-anchor="start">Показывает результат выдачи</text>
+<path d="M517,167 V261" stroke="#325571" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="10 7"/>
+<path d="M505,245 L517,262 L529,245" stroke="#325571" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="547" y="212" font-family="Liberation Sans, Arial, sans-serif" font-size="25" fill="#325571" font-weight="400" text-anchor="start">«использует»</text>
+<path d="M12,265 V223 H276 L300,265 H1026 V383 H12 Z" stroke="#106861" stroke-width="3" stroke-linejoin="round" fill="#ffffff" stroke-dasharray="none"/>
+<path d="M12,265 V223 H276 L300,265 Z" stroke="#106861" stroke-width="2" stroke-linejoin="round" fill="#106861" stroke-dasharray="none"/>
+<text x="34" y="254" font-family="Liberation Sans, Arial, sans-serif" font-size="28" fill="white" font-weight="700" text-anchor="start">Library.BLL</text>
+<text x="35" y="317" font-family="Liberation Sans, Arial, sans-serif" font-size="30" fill="#106861" font-weight="700" text-anchor="start">Правила выдачи</text>
+<text x="35" y="357" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#162f49" font-weight="400" text-anchor="start">LoanService.cs</text>
+<path d="M425,285 V364" stroke="#b6c8d4" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="455" y="334" font-family="Liberation Sans, Arial, sans-serif" font-size="31" fill="#162f49" font-weight="400" text-anchor="start">Проверяет читателя и экземпляр</text>
+<path d="M517,385 V479" stroke="#325571" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="10 7"/>
+<path d="M505,463 L517,480 L529,463" stroke="#325571" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="547" y="430" font-family="Liberation Sans, Arial, sans-serif" font-size="25" fill="#325571" font-weight="400" text-anchor="start">«использует»</text>
+<path d="M12,483 V441 H276 L300,483 H1026 V601 H12 Z" stroke="#214565" stroke-width="3" stroke-linejoin="round" fill="#ffffff" stroke-dasharray="none"/>
+<path d="M12,483 V441 H276 L300,483 Z" stroke="#214565" stroke-width="2" stroke-linejoin="round" fill="#214565" stroke-dasharray="none"/>
+<text x="34" y="472" font-family="Liberation Sans, Arial, sans-serif" font-size="28" fill="white" font-weight="700" text-anchor="start">Library.DAL</text>
+<text x="35" y="535" font-family="Liberation Sans, Arial, sans-serif" font-size="30" fill="#214565" font-weight="700" text-anchor="start">Доступ к данным</text>
+<text x="35" y="575" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#162f49" font-weight="400" text-anchor="start">LibraryStore.cs</text>
+<path d="M425,503 V582" stroke="#b6c8d4" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="455" y="552" font-family="Liberation Sans, Arial, sans-serif" font-size="31" fill="#162f49" font-weight="400" text-anchor="start">Читает и меняет записи в SQLite</text>
+</svg>
