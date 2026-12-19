@@ -1,0 +1,59 @@
+name: LR04
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  loan-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: LR04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Сборка приложения и тестов
+        run: dotnet build LibraryLab.sln -c Release
+      - name: Исходный тест
+        run: >
+          dotnet test Library.Tests -c Release --no-build
+          --filter TestCategory=Baseline
+          --settings coverage.runsettings --collect:"XPlat Code Coverage"
+          --logger "trx;LogFileName=tests.trx" --results-directory artifacts/before
+      - name: Полный набор NUnit
+        run: >
+          dotnet test Library.Tests -c Release --no-build
+          --settings coverage.runsettings --collect:"XPlat Code Coverage"
+          --logger "trx;LogFileName=tests.trx" --results-directory artifacts/after
+      - name: Пять сценариев консольного приложения
+        run: dotnet run --project Library.UI -c Release --no-build
+      - name: Отчёты и проверка 100% строк и ветвей
+        run: |
+          dotnet tool install dotnet-reportgenerator-globaltool --version 5.5.11 --tool-path .tools
+          for stage in before after; do
+            .tools/reportgenerator "-reports:artifacts/$stage/*/coverage.cobertura.xml" "-targetdir:artifacts/$stage/report" "-reporttypes:Html;HtmlSummary;TextSummary"
+            cat artifacts/$stage/report/Summary.txt
+            python3 tools/coverage_check.py "$stage"
+          done
+      - name: Скриншоты отчётов ReportGenerator
+        run: |
+          for stage in before after; do
+            google-chrome --headless --disable-gpu --hide-scrollbars \
+              --window-size=1280,1110 --force-device-scale-factor=2 \
+              --screenshot="$PWD/artifacts/$stage/coverage.png" \
+              "file://$PWD/artifacts/$stage/report/summary.html"
+            test -s "artifacts/$stage/coverage.png"
+          done
+      - name: Сравнение запросов SQLite
+        run: python3 tools/query_profile.py
+      - name: Сохранение отчётов и протоколов тестов
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: LR04-reports
+          path: LR04/artifacts/
+          retention-days: 30
