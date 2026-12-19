@@ -24,7 +24,7 @@ jobs:
       - name: 1. Интерфейсы и полиморфизм
         run: |
           dotnet run --project Interfaces -c Release --no-build
-          grep -Fxq 'Обработка завершена' Interfaces/work.log || grep -Fxq 'Обработка завершена' work.log
+          grep -Fxq 'Обработка завершена' work.log
       - name: 2. Репозиторий и SQLite
         run: dotnet run --project RepositoryDemo -c Release --no-build
       - name: 3. HTTP и JSON

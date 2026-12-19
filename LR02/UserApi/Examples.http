@@ -1,0 +1,31 @@
+# Демонстрационные данные. Пример рассчитан на пустой файл users.db.
+# При другом Id подставьте число из ответа на первый запрос.
+@host = http://127.0.0.1:5082
+@id = 1
+
+### Добавить пользователя
+POST {{host}}/user
+Content-Type: application/json
+
+{"Login":"reader","PassHash":"pbkdf2-sha256$600000$b+6iznkpaaH2u1WWLMSmlA==$h+oOnw6K04VvNs6sMzFcWbslD9y18yzzexNl0zJBXEg="}
+
+### Получить данные
+GET {{host}}/user/{{id}}
+
+### Проверить уникальность
+POST {{host}}/user
+Content-Type: application/json
+
+{"Login":"READER","PassHash":"pbkdf2-sha256$600000$b+6iznkpaaH2u1WWLMSmlA==$h+oOnw6K04VvNs6sMzFcWbslD9y18yzzexNl0zJBXEg="}
+
+### Заменить данные
+PUT {{host}}/user/{{id}}
+Content-Type: application/json
+
+{"Login":"reader2","PassHash":"pbkdf2-sha256$600000$MQPM7STorIfDTAnD4w1w0Q==$o/WHdKD58iN0PAL0vTvdXIwd4f1VYkpRYme5SF2VccQ="}
+
+### Удалить пользователя
+DELETE {{host}}/user/{{id}}
+
+### Повторное чтение должно вернуть 404
+GET {{host}}/user/{{id}}

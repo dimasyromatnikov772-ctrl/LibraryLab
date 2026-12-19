@@ -41,7 +41,7 @@ db.ChangeTracker.Clear();
 var left = await books.GetAllAsync();
 var authors = await unit.Authors.GetAllAsync();
 Console.WriteLine($"После удаления → {left.Single().Title}");
-Console.WriteLine($"Книг осталось {left.Count}, авторов {authors.Count}");
+Console.WriteLine($"Книги → {left.Count}, авторы → {authors.Count}");
 if (left.Single().Id != first.Id || authors.Count != 2)
     throw new Exception("Ошибка удаления");
 
