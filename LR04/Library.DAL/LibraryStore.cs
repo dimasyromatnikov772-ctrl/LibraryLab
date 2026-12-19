@@ -1,17 +1,19 @@
+using Library.BLL;
 using Microsoft.Data.Sqlite;
 
 namespace Library.DAL;
 
-public sealed class LibraryStore : IDisposable
+public sealed class LibraryStore : ILoanStore, IDisposable
 {
     // У каждого запуска своя учебная база с одинаковыми исходными данными.
     private readonly SqliteConnection db = new("Data Source=:memory:");
 
-    public LibraryStore()
+    public LibraryStore(string resource = "Schema.sql")
     {
+        using var sql = typeof(LibraryStore).Assembly
+            .GetManifestResourceStream(resource)
+            ?? throw new InvalidOperationException($"Не найден ресурс {resource}.");
         db.Open();
-        using var sql = typeof(LibraryStore).Assembly.GetManifestResourceStream("Schema.sql")
-            ?? throw new InvalidOperationException("Не найден ресурс Schema.sql.");
         using var reader = new StreamReader(sql);
         using var command = db.CreateCommand();
         command.CommandText = reader.ReadToEnd();
@@ -26,21 +28,21 @@ public sealed class LibraryStore : IDisposable
         return command.ExecuteScalar() is not null;
     }
 
-    public bool CopyExists(int copyId)
+    public bool? HasOpenLoan(int copyId)
     {
         using var command = db.CreateCommand();
-        command.CommandText = "SELECT 1 FROM Copy WHERE Id = $copy";
+        command.CommandText = """
+            SELECT EXISTS (
+                SELECT 1 FROM Loan
+                WHERE CopyId = c.Id AND ReturnedOn IS NULL
+            )
+            FROM Copy AS c WHERE c.Id = $copy
+            """;
         command.Parameters.AddWithValue("$copy", copyId);
-        return command.ExecuteScalar() is not null;
-    }
-
-    public bool HasOpenLoan(int copyId)
-    {
-        using var command = db.CreateCommand();
-        command.CommandText =
-            "SELECT 1 FROM Loan WHERE CopyId = $copy AND ReturnedOn IS NULL";
-        command.Parameters.AddWithValue("$copy", copyId);
-        return command.ExecuteScalar() is not null;
+        object? value = command.ExecuteScalar();
+        if (value is null)
+            return null;
+        return (long)value == 1;
     }
 
     public void AddLoan(int copyId, int readerId, int employeeId)

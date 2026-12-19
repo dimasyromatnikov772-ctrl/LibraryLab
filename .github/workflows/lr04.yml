@@ -1,0 +1,39 @@
+name: LR04
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  loan-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: LR04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Сборка приложения и тестов
+        run: dotnet build LibraryLab.sln -c Release
+      - name: Исходный тест
+        run: >
+          dotnet test Library.Tests -c Release --no-build
+          --filter TestCategory=Baseline
+          --settings coverage.runsettings --collect:"XPlat Code Coverage"
+          --logger "trx;LogFileName=tests.trx" --results-directory artifacts/before
+      - name: Отчёт Coverlet
+        run: |
+          dotnet tool install dotnet-reportgenerator-globaltool --version 5.5.11 --tool-path .tools
+          .tools/reportgenerator "-reports:artifacts/before/**/coverage.cobertura.xml" "-targetdir:artifacts/before/report" "-reporttypes:Html;HtmlSummary;TextSummary"
+          cat artifacts/before/report/Summary.txt
+          python3 tools/coverage_check.py before
+      - name: Сохранение отчёта и протокола тестов
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: LR04-reports
+          path: LR04/artifacts/
+          retention-days: 30

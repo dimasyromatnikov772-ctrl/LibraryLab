@@ -1,28 +1,34 @@
-using Library.DAL;
+using System.Data.Common;
 
 namespace Library.BLL;
 
-public enum Result { Issued, Busy, UnknownReader, UnknownCopy }
-
-public sealed class LoanService : IDisposable
+public enum Result
 {
-    private readonly LibraryStore store = new();
+    Issued, Busy, UnknownReader, UnknownCopy, StorageError
+}
 
+public sealed class LoanService(ILoanStore store)
+{
     public Result Issue(int copyId, int readerId)
     {
-        if (!store.ReaderExists(readerId))
-            return Result.UnknownReader;
+        try
+        {
+            if (!store.ReaderExists(readerId))
+                return Result.UnknownReader;
 
-        if (!store.CopyExists(copyId))
-            return Result.UnknownCopy;
+            bool? busy = store.HasOpenLoan(copyId);
+            if (busy is null)
+                return Result.UnknownCopy;
+            if (busy.Value)
+                return Result.Busy;
 
-        if (store.HasOpenLoan(copyId))
-            return Result.Busy;
-
-        // В демонстрации выдачу проводит сотрудник с кодом 1.
-        store.AddLoan(copyId, readerId, employeeId: 1);
-        return Result.Issued;
+            // В демонстрации выдачу проводит сотрудник с кодом 1.
+            store.AddLoan(copyId, readerId, employeeId: 1);
+            return Result.Issued;
+        }
+        catch (DbException)
+        {
+            return Result.StorageError;
+        }
     }
-
-    public void Dispose() => store.Dispose();
 }

@@ -1,0 +1,5 @@
+TestResults/
+artifacts/
+.tools/
+__pycache__/
+summary.md
