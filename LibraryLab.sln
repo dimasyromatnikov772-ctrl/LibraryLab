@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Library.UI", "Library.UI\Library.UI.csproj", "{211493A0-B69E-59F5-A86E-C75E95C46DE6}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Library.BLL", "Library.BLL\Library.BLL.csproj", "{BF2542B0-2D70-5907-B52D-C80326883F19}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Library.DAL", "Library.DAL\Library.DAL.csproj", "{4F935FEC-0159-54EC-B7B7-A07EBFCCEB2C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{211493A0-B69E-59F5-A86E-C75E95C46DE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{211493A0-B69E-59F5-A86E-C75E95C46DE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{211493A0-B69E-59F5-A86E-C75E95C46DE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{211493A0-B69E-59F5-A86E-C75E95C46DE6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BF2542B0-2D70-5907-B52D-C80326883F19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF2542B0-2D70-5907-B52D-C80326883F19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF2542B0-2D70-5907-B52D-C80326883F19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF2542B0-2D70-5907-B52D-C80326883F19}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F935FEC-0159-54EC-B7B7-A07EBFCCEB2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F935FEC-0159-54EC-B7B7-A07EBFCCEB2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F935FEC-0159-54EC-B7B7-A07EBFCCEB2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F935FEC-0159-54EC-B7B7-A07EBFCCEB2C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
