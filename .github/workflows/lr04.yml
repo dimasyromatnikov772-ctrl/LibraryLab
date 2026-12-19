@@ -31,8 +31,6 @@ jobs:
           --logger "trx;LogFileName=tests.trx" --results-directory artifacts/after
       - name: Пять сценариев консольного приложения
         run: dotnet run --project Library.UI -c Release --no-build
-      - name: Сравнение запросов SQLite
-        run: python3 tools/query_profile.py
       - name: Отчёты и проверка 100% строк и ветвей
         run: |
           dotnet tool install dotnet-reportgenerator-globaltool --version 5.5.11 --tool-path .tools
@@ -41,6 +39,17 @@ jobs:
             cat artifacts/$stage/report/Summary.txt
             python3 tools/coverage_check.py "$stage"
           done
+      - name: Скриншоты отчётов ReportGenerator
+        run: |
+          for stage in before after; do
+            google-chrome --headless --disable-gpu --hide-scrollbars \
+              --window-size=1280,1110 --force-device-scale-factor=2 \
+              --screenshot="$PWD/artifacts/$stage/coverage.png" \
+              "file://$PWD/artifacts/$stage/report/summary.html"
+            test -s "artifacts/$stage/coverage.png"
+          done
+      - name: Сравнение запросов SQLite
+        run: python3 tools/query_profile.py
       - name: Сохранение отчётов и протоколов тестов
         if: always()
         uses: actions/upload-artifact@v6

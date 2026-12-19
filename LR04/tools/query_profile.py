@@ -24,12 +24,12 @@ def measure():
     combined = query_from_source()
 
     def before(code):
-        if db.execute(FIND, (code,)).fetchone() is None:
+        if db.execute(FIND, {"copy": code}).fetchone() is None:
             return None
-        return db.execute(BUSY, (code,)).fetchone() is not None
+        return db.execute(BUSY, {"copy": code}).fetchone() is not None
 
     def after(code):
-        row = db.execute(combined, (code,)).fetchone()
+        row = db.execute(combined, {"copy": code}).fetchone()
         return None if row is None else bool(row[0])
 
     for code, expected in [(101, True), (102, False), (999, None)]:
@@ -49,7 +49,7 @@ def measure():
     for i in range(ROUNDS):
         for fn in ((before, after) if i % 2 == 0 else (after, before)):
             samples[fn.__name__].append(series(fn))
-    plan = [r[3] for r in db.execute("EXPLAIN QUERY PLAN " + combined, (102,))]
+    plan = [r[3] for r in db.execute("EXPLAIN QUERY PLAN " + combined, {"copy": 102})]
     db.close()
     return dict(sqlite=sqlite3.sqlite_version, rounds=ROUNDS, batch=BATCH,
                 before_ms=round(median(samples["before"]), 3),
